@@ -11,6 +11,7 @@ if backend_dir not in sys.path:
 import pytest
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
+from sqlalchemy.pool import StaticPool
 
 os.environ["DATABASE_URL"] = "sqlite://"
 os.environ["STORAGE_DIR"] = "/tmp/test-storage"
@@ -22,7 +23,9 @@ from app.core.security import hash_password, create_access_token
 from app.main import app
 
 
-engine = create_engine("sqlite://", connect_args={"check_same_thread": False})
+engine = create_engine(
+    "sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool
+)
 TestSession = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False)
 
 
