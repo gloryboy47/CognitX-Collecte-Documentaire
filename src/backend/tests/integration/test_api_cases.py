@@ -78,6 +78,6 @@ def test_get_case_forbidden_other_client(api, client_token, override_db):
     assert resp.status_code == 403
 
 
-def test_no_auth_returns_403(api):
+def test_no_auth_returns_401(api):
     resp = api.get("/api/v1/cases")
-    assert resp.status_code == 403
+    assert resp.status_code == 401
